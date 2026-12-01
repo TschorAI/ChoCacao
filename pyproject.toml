@@ -13,8 +13,8 @@ dependencies = [
 ]
 
 # This is an application, not a distributable library: do not build/install the
-# project itself, only its dependencies. streamlit_app.py imports the local
-# `chocacao` package via the repository root being on sys.path.
+# project itself, only its dependencies. src/streamlit_app.py imports the local
+# `chocacao` package next to it: streamlit puts the script's folder on sys.path.
 [tool.uv]
 package = false
 
@@ -34,5 +34,6 @@ select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF"]
 [tool.pyright]
 pythonVersion = "3.11"
 typeCheckingMode = "standard"
-include = ["chocacao", "streamlit_app.py"]
+include = ["src", "tools"]
+extraPaths = ["src"]
 reportMissingImports = true

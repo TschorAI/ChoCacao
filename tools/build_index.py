@@ -7,15 +7,18 @@ without shipping a heavy OSM database.
 
 Run with::
 
-    uv run python -m chocacao.build_index
+    uv run python tools/build_index.py
 """
 
 from __future__ import annotations
 
 import csv
+import sys
 from pathlib import Path
 
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from chocacao.communes import fetch_all_communes
 

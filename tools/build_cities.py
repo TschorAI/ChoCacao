@@ -11,8 +11,8 @@ Reads the population from ``data/communes_index.csv`` (built by
 
 Run *after* the index build::
 
-    uv run python -m chocacao.build_index   # produces communes_index.csv
-    uv run python -m chocacao.build_cities  # merges top cities into grid_points.csv
+    uv run python tools/build_index.py   # produces communes_index.csv
+    uv run python tools/build_cities.py  # merges top cities into grid_points.csv
 """
 
 from __future__ import annotations

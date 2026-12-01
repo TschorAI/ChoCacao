@@ -43,25 +43,27 @@ dataset.
 
 The grid → commune mapping and the commune index are **precomputed once** and
 committed (`data/grid_points.csv`, `data/communes_index.csv`), so the running app
-needs no build-time work or city database. See [`ADR/`](ADR/) for the full
+needs no build-time work or city database. See [`ADR/`](src/ADR/) for the full
 reasoning behind every decision.
 
 ## Project layout
 
 | Path | Purpose |
 | --- | --- |
-| `streamlit_app.py` | The Streamlit app (entry point). |
-| `chocacao/grid.py` | Generate the ~25 km grid over France. |
-| `chocacao/geocode.py` | Reverse-geocode a point to its commune. |
-| `chocacao/communes.py` | Fetch the full commune list (population) from geo.api.gouv.fr. |
-| `chocacao/build_grid.py` | One-time build of the grid communes. |
-| `chocacao/build_index.py` | One-time build of `data/communes_index.csv` (every commune). |
-| `chocacao/build_cities.py` | Merge the 288 most populous communes into `grid_points.csv`. |
-| `chocacao/forecast.py` | Batched, rate-limited open-meteo fetching (+ on-demand single fetch). |
-| `chocacao/departements.py` | INSEE-code → département name map. |
+| `src/streamlit_app.py` | The Streamlit app (entry point). |
+| `src/chocacao/grid.py` | Generate the ~25 km grid over France. |
+| `src/chocacao/geocode.py` | Reverse-geocode a point to its commune. |
+| `src/chocacao/communes.py` | Fetch the full commune list (population) from geo.api.gouv.fr. |
+| `tools/build_grid.py` | One-time build of the grid communes. |
+| `tools/build_index.py` | One-time build of `data/communes_index.csv` (every commune). |
+| `tools/build_cities.py` | Merge the 288 most populous communes into `grid_points.csv`. |
+| `src/chocacao/forecast.py` | Batched, rate-limited open-meteo fetching (+ on-demand single fetch). |
+| `src/chocacao/departements.py` | INSEE-code → département name map. |
 | `data/grid_points.csv` | Precomputed fetch set: grid + top cities (1161 rows). |
 | `data/communes_index.csv` | Every metropolitan commune, for the manual lookup (~34 700 rows). |
-| `ADR/` | Architecture Decision Records. |
+| `src/ADR/` | Architecture Decision Records. |
+| `src/specifications.md` | Original specifications. |
+| `sources/` | Screenshots of the app (not versioned). |
 
 ## Run locally
 
@@ -69,7 +71,7 @@ Requires [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync                                   # create the env, install deps
-uv run streamlit run streamlit_app.py     # open http://localhost:8501
+uv run streamlit run src/streamlit_app.py     # open http://localhost:8501
 ```
 
 ### Rebuild the data (optional)
@@ -78,9 +80,9 @@ Only needed to regenerate the committed datasets. The grid build makes ~2000
 calls to geo.api.gouv.fr; the index/cities builds make one bulk call each.
 
 ```bash
-uv run python -m chocacao.build_grid     # grid → commune table (~2000 calls)
-uv run python -m chocacao.build_index    # every commune → data/communes_index.csv
-uv run python -m chocacao.build_cities   # merge top-288 cities into grid_points.csv
+uv run python tools/build_grid.py     # grid → commune table (~2000 calls)
+uv run python tools/build_index.py    # every commune → data/communes_index.csv
+uv run python tools/build_cities.py   # merge top-288 cities into grid_points.csv
 ```
 
 Run `build_index` before `build_cities` (the latter reads population from the
@@ -96,7 +98,7 @@ uv run ruff check . && uv run ruff format --check . && uv run pyright
 
 1. Push this repo to GitHub.
 2. On [share.streamlit.io](https://share.streamlit.io), create an app pointing at
-   `streamlit_app.py`. Dependencies install from `requirements.txt`.
+   `src/streamlit_app.py`. Dependencies install from `requirements.txt`.
 
 ## Data & attribution
 

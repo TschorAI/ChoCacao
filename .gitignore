@@ -20,3 +20,8 @@ __pycache__/
 
 # Logs / scratch
 *.log
+
+# Project layout: not versioned
+/sources/
+/tasks/
+/out/

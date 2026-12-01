@@ -7,17 +7,20 @@ this work).
 
 Run with::
 
-    uv run python -m chocacao.build_grid
+    uv run python tools/build_grid.py
 """
 
 from __future__ import annotations
 
 import csv
+import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from chocacao.geocode import Commune, lookup_commune
 from chocacao.grid import GridPoint, generate_grid

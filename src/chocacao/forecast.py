@@ -29,7 +29,7 @@ REQUEST_TIMEOUT = 30
 # backoff and honour the Retry-After header when present.
 MAX_RETRIES = 6
 INTER_BATCH_PAUSE = 0.4  # gentle smoothing between batches
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
 DATA_CSV = DATA_DIR / "grid_points.csv"
 INDEX_CSV = DATA_DIR / "communes_index.csv"
 
@@ -76,7 +76,7 @@ def load_commune_index() -> list[Place]:
 
     Returns the same Place type as :func:`load_places`; the extra ``population``
     column in the index file is ignored. Rows are sorted by name (as written by
-    :mod:`chocacao.build_index`) so the search box reads naturally.
+    ``tools/build_index.py``) so the search box reads naturally.
     """
     with INDEX_CSV.open(encoding="utf-8") as handle:
         return [_row_to_place(row) for row in csv.DictReader(handle)]
